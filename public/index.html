@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickCart | Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="logo">QuickCart</div>
+  <nav id="nav">
+    <button data-tab="shop" class="on">Shop</button>
+    <button data-tab="cart" class="cust hide">Cart <span id="cartCount" class="badge hide">0</span></button>
+    <button data-tab="orders" class="cust hide">My Orders</button>
+    <button data-tab="admin" class="adm hide">Admin</button>
+  </nav>
+  <div class="who">
+    <span id="whoText"></span>
+    <button id="loginBtn" class="btn main small">Login / Sign up</button>
+    <button id="logoutBtn" class="btn ghost small hide">Logout</button>
+  </div>
+</header>
+
+<div id="toast" class="toast hide"></div>
+
+<main>
+  <!-- SHOP -->
+  <section id="tab-shop">
+    <div class="filters">
+      <input id="fSearch" placeholder="Search products">
+      <select id="fCategory"><option value="">All categories</option></select>
+      <input id="fMin" type="number" min="0" placeholder="Min price">
+      <input id="fMax" type="number" min="0" placeholder="Max price">
+      <button id="fClear" class="btn ghost">Clear</button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div class="pager"><button id="prev" class="btn ghost small">Prev</button><span id="pageInfo"></span><button id="next" class="btn ghost small">Next</button></div>
+  </section>
+
+  <!-- CART -->
+  <section id="tab-cart" class="hide">
+    <h2>Your cart</h2>
+    <div id="cartBody"></div>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="tab-orders" class="hide">
+    <h2>My orders</h2>
+    <div id="ordersBody"></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="tab-admin" class="hide">
+    <h2>Products</h2>
+    <form id="pForm" class="pform">
+      <input type="hidden" id="pId">
+      <input id="pName" placeholder="Name" required>
+      <input id="pCategory" placeholder="Category" required>
+      <input id="pPrice" type="number" min="0" step="0.01" placeholder="Price" required>
+      <input id="pStock" type="number" min="0" step="1" placeholder="Stock" required>
+      <input id="pImage" placeholder="Image URL (optional)">
+      <input id="pDesc" placeholder="Description" required class="wide">
+      <button class="btn main" type="submit" id="pSave">Add product</button>
+      <button class="btn ghost hide" type="button" id="pCancel">Cancel edit</button>
+    </form>
+    <table class="tbl"><thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody id="pRows"></tbody></table>
+
+    <h2 style="margin-top:30px">All orders</h2>
+    <div id="allOrders"></div>
+  </section>
+</main>
+
+<!-- AUTH DIALOG -->
+<div id="authModal" class="modal hide">
+  <div class="box">
+    <div class="switch">
+      <button id="tabLogin" class="on">Login</button>
+      <button id="tabSignup">Sign up</button>
+    </div>
+    <form id="loginForm">
+      <label>Email</label><input type="email" id="lEmail" required>
+      <label>Password</label><input type="password" id="lPass" required>
+      <button class="btn main full" type="submit">Login</button>
+    </form>
+    <form id="signupForm" class="hide">
+      <label>Full name</label><input id="sName" required>
+      <label>Email</label><input type="email" id="sEmail" required>
+      <label>Password (min 6 chars)</label><input type="password" id="sPass" minlength="6" required>
+      <button class="btn main full" type="submit">Create account</button>
+    </form>
+    <div id="authMsg" class="msg"></div>
+    <button id="authClose" class="btn ghost small">Close</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
